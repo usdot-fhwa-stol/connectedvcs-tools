@@ -38,7 +38,8 @@ mkdir -p "$BUILD_DIR"
 cd "$BUILD_DIR"
 
 if [[ "$SKIP_DEPS" = false ]]; then
-    echo "deb [trusted=yes] https://s3.amazonaws.com/stol-apt-repository develop focal" > /etc/apt/sources.list.d/stol-apt-repository.list
+    install -m 644 "$SCRIPT_DIR/stol-apt-repository.gpg" /usr/share/keyrings/stol-apt-repository.gpg
+    echo "deb [signed-by=/usr/share/keyrings/stol-apt-repository.gpg] https://s3.amazonaws.com/stol-apt-repository develop focal" > /etc/apt/sources.list.d/stol-apt-repository.list
     apt-get clean
     apt-get update --fix-missing
     apt-get install -y cmake gcc gettext-base stol-j2735-${J2735_VERSION}-1
