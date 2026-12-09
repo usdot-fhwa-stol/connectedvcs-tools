@@ -43,7 +43,10 @@ LABEL org.opencontainers.image.base.name="docker.io/library/jetty:9.4.58-jre8"
 RUN apt-get update && \
     apt-get upgrade -y --no-install-recommends && \
     apt-get install -y --no-install-recommends gdal-bin curl ca-certificates gnupg && \
-    echo "deb [trusted=yes] https://s3.amazonaws.com/stol-apt-repository develop focal" \
+    curl -fsSL https://raw.githubusercontent.com/usdot-fhwa-stol/actions/main/add-stol-apt-repository/stol-apt-repository.gpg \
+        -o /usr/share/keyrings/stol-apt-repository.gpg && \
+    chmod a+r /usr/share/keyrings/stol-apt-repository.gpg && \
+    echo "deb [signed-by=/usr/share/keyrings/stol-apt-repository.gpg] https://s3.amazonaws.com/stol-apt-repository develop focal" \
         > /etc/apt/sources.list.d/stol-apt-repository.list && \
     apt-get update && \
     apt-get install -y --no-install-recommends stol-j2735-2024-1 && \

@@ -38,7 +38,11 @@ mkdir -p "$BUILD_DIR"
 cd "$BUILD_DIR"
 
 if [[ "$SKIP_DEPS" = false ]]; then
-    echo "deb [trusted=yes] https://s3.amazonaws.com/stol-apt-repository develop focal" > /etc/apt/sources.list.d/stol-apt-repository.list
+    # Download the STOL APT public key from the shared actions repository.
+    curl -fsSL https://raw.githubusercontent.com/usdot-fhwa-stol/actions/main/add-stol-apt-repository/stol-apt-repository.gpg \
+        -o /usr/share/keyrings/stol-apt-repository.gpg
+    chmod a+r /usr/share/keyrings/stol-apt-repository.gpg
+    echo "deb [signed-by=/usr/share/keyrings/stol-apt-repository.gpg] https://s3.amazonaws.com/stol-apt-repository develop focal" > /etc/apt/sources.list.d/stol-apt-repository.list
     apt-get clean
     apt-get update --fix-missing
     apt-get install -y cmake gcc gettext-base stol-j2735-${J2735_VERSION}-1
